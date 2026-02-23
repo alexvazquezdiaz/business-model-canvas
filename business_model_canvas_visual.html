@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Model Canvas - Investment Onboarding Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0A2540;
+            --secondary: #1E4D7B;
+            --accent: #00D4FF;
+            --accent-warm: #FF6B35;
+            --bg: #F8FAFB;
+            --surface: #FFFFFF;
+            --text-primary: #1A1A1A;
+            --text-secondary: #4A5568;
+            --border: #E2E8F0;
+            --success: #10B981;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans', sans-serif;
+            background: linear-gradient(135deg, #F8FAFB 0%, #EDF2F7 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Navigation */
+        .nav {
+            background: var(--surface);
+            border-bottom: 2px solid var(--border);
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .nav-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--border);
+            background: var(--surface);
+            color: var(--text-primary);
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 212, 255, 0.2);
+        }
+
+        .nav-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Canvas Page */
+        .canvas-container {
+            max-width: 1600px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+
+        .canvas-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .canvas-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .canvas-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .team-info {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Business Model Canvas Grid */
+        .bmc-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            grid-template-rows: auto auto;
+            gap: 1px;
+            background: var(--border);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            animation: slideUp 0.8s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .bmc-block {
+            background: var(--surface);
+            padding: 1.5rem;
+            min-height: 300px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .bmc-block:hover {
+            background: #FAFCFE;
+            transform: scale(1.02);
+            z-index: 10;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        .bmc-block.partners { grid-column: 1; grid-row: 1; }
+        .bmc-block.activities { grid-column: 2; grid-row: 1; }
+        .bmc-block.value { grid-column: 3; grid-row: 1; }
+        .bmc-block.relationships { grid-column: 4; grid-row: 1; }
+        .bmc-block.segments { grid-column: 5; grid-row: 1; }
+        .bmc-block.resources { grid-column: 2; grid-row: 1; min-height: 200px; }
+        .bmc-block.channels { grid-column: 1 / 3; grid-row: 2; }
+        .bmc-block.costs { grid-column: 1 / 3; grid-row: 3; background: #FFF4ED; }
+        .bmc-block.revenue { grid-column: 3 / 6; grid-row: 2; }
+        .bmc-block.costs-full { grid-column: 1 / 3; grid-row: 3; background: #FFF4ED; }
+        .bmc-block.revenue-full { grid-column: 3 / 6; grid-row: 3; background: #F0F9FF; }
+
+        .block-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 3px solid var(--accent);
+            display: inline-block;
+        }
+
+        .block-content {
+            font-size: 0.85rem;
+            line-height: 1.7;
+        }
+
+        .block-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .block-content li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.25rem;
+            position: relative;
+        }
+
+        .block-content li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .block-content strong {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, rgba(0, 212, 255, 0.1) 0%, rgba(0, 212, 255, 0.05) 100%);
+            padding: 0.75rem;
+            border-radius: 6px;
+            border-left: 3px solid var(--accent);
+            margin: 0.5rem 0;
+        }
+
+        /* Summary Page */
+        .summary-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+
+        .summary-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 16px;
+            color: white;
+            box-shadow: 0 20px 60px rgba(10, 37, 64, 0.3);
+        }
+
+        .summary-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            letter-spacing: -1.5px;
+        }
+
+        .summary-tagline {
+            font-size: 1.5rem;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+
+        .insight-badge {
+            display: inline-block;
+            background: var(--accent-warm);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .summary-card {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            transition: all 0.3s ease;
+            animation: slideUp 0.6s ease backwards;
+        }
+
+        .summary-card:nth-child(1) { animation-delay: 0.1s; }
+        .summary-card:nth-child(2) { animation-delay: 0.2s; }
+        .summary-card:nth-child(3) { animation-delay: 0.3s; }
+        .summary-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .summary-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .card-content {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .metrics-section {
+            background: var(--surface);
+            padding: 3rem;
+            border-radius: 16px;
+            border: 2px solid var(--border);
+            margin-bottom: 2rem;
+        }
+
+        .metrics-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .metric {
+            text-align: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #F8FAFB 0%, #FFFFFF 100%);
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .metric:hover {
+            border-color: var(--accent);
+            transform: scale(1.05);
+        }
+
+        .metric-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .insights-section {
+            background: linear-gradient(135deg, #FFF4ED 0%, #FFE8DB 100%);
+            padding: 3rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            border: 2px solid var(--accent-warm);
+        }
+
+        .insights-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 2rem;
+        }
+
+        .insight-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--accent-warm);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .insight-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-warm);
+            margin-bottom: 0.5rem;
+        }
+
+        .insight-text {
+            color: var(--text-primary);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .insight-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 1200px) {
+            .bmc-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+            
+            .bmc-block {
+                grid-column: 1 !important;
+                grid-row: auto !important;
+            }
+            
+            .canvas-title {
+                font-size: 2rem;
+            }
+            
+            .summary-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="logo">InvestStart</div>
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="showPage('canvas')">Business Model Canvas</button>
+                <button class="nav-btn" onclick="showPage('summary')">Executive Summary</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Canvas Page -->
+    <div id="canvas-page" class="page active">
+        <div class="canvas-container">
+            <div class="canvas-header">
+                <h1 class="canvas-title">Business Model Canvas</h1>
+                <p class="canvas-subtitle">Investment Onboarding Platform for Young Adults</p>
+                <p class="team-info">Team 4: Enrique Díaz, Paula Rada, Federico Spinetta, Alejandro Vázquez, Raúl Vicente | February 2026</p>
+            </div>
+
+            <div class="bmc-grid">
+                <!-- Key Partners -->
+                <div class="bmc-block partners">
+                    <h3 class="block-title">Key Partners</h3>
+                    <div class="block-content">
+                        <strong>Tier 1 - Critical:</strong>
+                        <ul>
+                            <li><strong>Regulated Financial Institutions</strong> (BBVA, Santander, Indexa Capital) - Credibility & referral fees</li>
+                            <li><strong>Certified Financial Educators</strong> (CFPs, university professors) - Content validation</li>
+                        </ul>
+                        <br>
+                        <strong>Tier 2 - Growth:</strong>
+                        <ul>
+                            <li><strong>Universities</strong> (IE, ESADE) - Distribution channel</li>
+                            <li><strong>Corporate Employers</strong> - Bulk B2B sales</li>
+                        </ul>
+                        <br>
+                        <strong>Tier 3 - Operational:</strong>
+                        <ul>
+                            <li>Market Data APIs</li>
+                            <li>Cloud Infrastructure (AWS)</li>
+                            <li>Behavioral Psychologists</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Key Activities -->
+                <div class="bmc-block activities">
+                    <h3 class="block-title">Key Activities</h3>
+                    <div class="block-content">
+                        <ul>
+                            <li><strong>Platform Development</strong> - Web/mobile apps, simulation engine, real-time data</li>
+                            <li><strong>Content Creation</strong> - 5-10 micro-courses/month, video explanations</li>
+                            <li><strong>User Onboarding Optimization</strong> - A/B testing, personalization</li>
+                            <li><strong>B2B Partnership Development</strong> - Sales to banks, white-label licensing</li>
+                            <li><strong>Community Management</strong> - Support, forums, crisis intervention</li>
+                            <li><strong>Product Analytics</strong> - User behavior tracking, churn prediction</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Value Propositions -->
+                <div class="bmc-block value">
+                    <h3 class="block-title">Value Propositions</h3>
+                    <div class="block-content">
+                        <div class="highlight">
+                            <strong>FOR B2C USERS:</strong>
+                        </div>
+                        <ul>
+                            <li><strong>Emotional Safety</strong> - Simulations, micro-actions (€50 milestones), plain-language explanations</li>
+                            <li><strong>Clear Starting Point</strong> - Personalized paths, concrete "how much?" answers</li>
+                            <li><strong>Institutional Trust</strong> - Partnerships with regulated institutions, neutral tone</li>
+                            <li><strong>Behavioral Activation</strong> - Focus on DOING, not just learning</li>
+                        </ul>
+                        <br>
+                        <div class="highlight">
+                            <strong>FOR B2B PARTNERS:</strong>
+                        </div>
+                        <ul>
+                            <li>Qualified lead generation</li>
+                            <li>Pre-educated investors</li>
+                            <li>Brand positioning</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Customer Relationships -->
+                <div class="bmc-block relationships">
+                    <h3 class="block-title">Customer Relationships</h3>
+                    <div class="block-content">
+                        <ul>
+                            <li><strong>Awareness:</strong> Free content, email newsletter</li>
+                            <li><strong>Consideration:</strong> Risk quiz, free trial simulations</li>
+                            <li><strong>Activation:</strong> Guided onboarding, real-time chat, "first investment" concierge</li>
+                            <li><strong>Retention:</strong> Portfolio check-ins, automated market explanations, gamified progress</li>
+                            <li><strong>Expansion:</strong> Premium courses, certified advisor Q&As</li>
+                        </ul>
+                        <br>
+                        <strong>Mix:</strong> Automated workflows + human touch for crises
+                    </div>
+                </div>
+
+                <!-- Customer Segments -->
+                <div class="bmc-block segments">
+                    <h3 class="block-title">Customer Segments</h3>
+                    <div class="block-content">
+                        <div class="highlight">
+                            <strong>PRIMARY:</strong> "Interested Paralyzed Investors"
+                        </div>
+                        <ul>
+                            <li>Ages 18-35, young professionals/students</li>
+                            <li>Want to invest but don't know where to start</li>
+                            <li>Fear of losing money</li>
+                            <li>Skeptical of finfluencers</li>
+                            <li>Trust institutional sources</li>
+                        </ul>
+                        <br>
+                        <strong>SECONDARY (B2B):</strong>
+                        <ul>
+                            <li>Banks seeking young leads</li>
+                            <li>Wealth managers</li>
+                        </ul>
+                        <br>
+                        <strong>GEOGRAPHIC PRIORITY:</strong>
+                        <ul>
+                            <li>🇪🇸 Spain, 🇸🇪 Sweden, 🇨🇦 Canada</li>
+                            <li>Year 2-3: USA, UK, Germany</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Channels -->
+                <div class="bmc-block channels">
+                    <h3 class="block-title">Channels</h3>
+                    <div class="block-content">
+                        <strong>Customer Acquisition:</strong>
+                        <ul>
+                            <li><strong>Social Media:</strong> Instagram/TikTok educational content (not influencer-driven)</li>
+                            <li><strong>Content Marketing:</strong> SEO-optimized articles, YouTube videos</li>
+                            <li><strong>Strategic Partnerships:</strong> Universities (IE/ESADE), corporate wellness programs</li>
+                            <li><strong>Paid Acquisition:</strong> Google Ads, Instagram, LinkedIn</li>
+                        </ul>
+                        <br>
+                        <strong>Distribution & Delivery:</strong>
+                        <ul>
+                            <li>Web Platform (primary experience)</li>
+                            <li>Mobile App (iOS/Android)</li>
+                            <li>In-app simulations</li>
+                        </ul>
+                        <br>
+                        <strong>B2B:</strong> Direct sales, API integrations, referral programs
+                    </div>
+                </div>
+
+                <!-- Cost Structure -->
+                <div class="bmc-block costs-full">
+                    <h3 class="block-title">Cost Structure</h3>
+                    <div class="block-content">
+                        <strong>Model:</strong> Value-Driven (invest in quality to build trust)
+                        <br><br>
+                        <strong>FIXED COSTS (60%):</strong>
+                        <ul>
+                            <li><strong>Personnel:</strong> €830K-1.22M/year
+                                <ul style="margin-left: 1rem; margin-top: 0.5rem;">
+                                    <li>Tech team: €400-600K</li>
+                                    <li>Content team: €200-300K</li>
+                                    <li>Business dev: €150-200K</li>
+                                    <li>Operations: €80-120K</li>
+                                </ul>
+                            </li>
+                            <li><strong>Tech Infrastructure:</strong> €60-110K/year (cloud, SaaS tools, APIs)</li>
+                            <li><strong>Legal & Compliance:</strong> €30-50K/year</li>
+                        </ul>
+                        <br>
+                        <strong>VARIABLE COSTS (40%):</strong>
+                        <ul>
+                            <li><strong>Customer Acquisition:</strong> €150-280K/year (CAC target: €20-70)</li>
+                            <li><strong>Content Production:</strong> €50-90K/year</li>
+                        </ul>
+                        <br>
+                        <div class="highlight">
+                            <strong>TOTAL YEAR 1: €1.2M-1.8M</strong><br>
+                            <strong>Gross Margin at Scale: 75-85%</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Revenue Streams -->
+                <div class="bmc-block revenue-full">
+                    <h3 class="block-title">Revenue Streams</h3>
+                    <div class="block-content">
+                        <strong>Model:</strong> Freemium + B2B Lead Generation (Hybrid)
+                        <br><br>
+                        <div class="highlight">
+                            <strong>B2C REVENUE (60% target):</strong>
+                        </div>
+                        <ul>
+                            <li><strong>Freemium Subscription:</strong>
+                                <ul style="margin-left: 1rem; margin-top: 0.5rem;">
+                                    <li>Free: Basic onboarding, limited simulations</li>
+                                    <li>Premium (€9.99/month): Unlimited simulations, advanced courses, live alerts</li>
+                                    <li>Conversion rate: 8-12%</li>
+                                </ul>
+                            </li>
+                            <li><strong>Certification Programs:</strong> €49 per certificate</li>
+                            <li><strong>Course Marketplace:</strong> 20-30% commission</li>
+                        </ul>
+                        <br>
+                        <div class="highlight">
+                            <strong>B2B REVENUE (40% target):</strong>
+                        </div>
+                        <ul>
+                            <li><strong>Qualified Lead Fees:</strong> €30-50 per user referral to banks</li>
+                            <li><strong>White-Label Licensing:</strong> €10K-50K/year per institution</li>
+                            <li><strong>Data Insights:</strong> Market research reports (anonymized)</li>
+                        </ul>
+                        <br>
+                        <div class="highlight">
+                            <strong>UNIT ECONOMICS:</strong><br>
+                            LTV: €300-500 | CAC: €20-70 | LTV:CAC Ratio: 4-7x ✓
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Page -->
+    <div id="summary-page" class="page">
+        <div class="summary-container">
+            <div class="summary-header">
+                <h1 class="summary-title">Executive Summary</h1>
+                <p class="summary-tagline">Building the "Duolingo of Investing"</p>
+                <span class="insight-badge">Transforming the Interest-Action Gap into Business Opportunity</span>
+            </div>
+
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <div class="card-icon">🎯</div>
+                    <h3 class="card-title">The Problem</h3>
+                    <div class="card-content">
+                        <strong>84%</strong> of young adults want financial education but remain paralyzed by fear. The "Interest-Action Gap" leaves billions idle in bank accounts losing 3-7% annually to inflation. The problem isn't lack of information—it's <strong>emotional confidence</strong> to act.
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon">💡</div>
+                    <h3 class="card-title">The Solution</h3>
+                    <div class="card-content">
+                        A digital <strong>"financial co-pilot"</strong> that transforms investment paralysis into confident first action through emotional onboarding, simulations, and institutional trust. We don't just educate—we <strong>activate</strong>.
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon">📈</div>
+                    <h3 class="card-title">The Market</h3>
+                    <div class="card-content">
+                        <strong>30-83%</strong> of Gen Z already investing (varies by country). <strong>Sixfold increase</strong> in 25-year-olds using investment accounts (2015-2024). <strong>€68 trillion</strong> generational wealth transfer incoming. Perfect timing.
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon">🚀</div>
+                    <h3 class="card-title">The Business Model</h3>
+                    <div class="card-content">
+                        Dual revenue: <strong>60% B2C</strong> (freemium €9.99/month) + <strong>40% B2B</strong> (lead generation to banks). LTV:CAC ratio <strong>4-7x</strong>. Scalable SaaS economics with <strong>75-85%</strong> gross margins at scale.
+                    </div>
+                </div>
+            </div>
+
+            <div class="metrics-section">
+                <h2 class="metrics-title">5-Year Financial Projections</h2>
+                <div class="metrics-grid">
+                    <div class="metric">
+                        <div class="metric-value">10K</div>
+                        <div class="metric-label">Year 1 Users</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">500K</div>
+                        <div class="metric-label">Year 5 Users</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">€136K</div>
+                        <div class="metric-label">Year 1 Revenue</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">€16M</div>
+                        <div class="metric-label">Year 5 Revenue</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">4-7x</div>
+                        <div class="metric-label">LTV:CAC Ratio</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">85%</div>
+                        <div class="metric-label">Gross Margin (Scale)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="insights-section">
+                <h2 class="insights-title">🔑 Strategic Insights</h2>
+                
+                <div class="insight-item">
+                    <div class="insight-number">1. Hybrid B2C/B2B De-Risks Revenue</div>
+                    <div class="insight-text">Not dependent on consumer willingness to pay alone</div>
+                    <div class="insight-description">
+                        Banks NEED qualified young leads. We solve their acquisition problem while solving users' education problem. If B2C conversion struggles, B2B revenue (40% target) provides stability.
+                    </div>
+                </div>
+
+                <div class="insight-item">
+                    <div class="insight-number">2. Emotional Activation is the Moat</div>
+                    <div class="insight-text">Competitors fail at the emotional barrier</div>
+                    <div class="insight-description">
+                        Finfluencers (low trust) + Traditional courses (too long) + Robo-advisors (skip onboarding) = Market gap. We're the ONLY ones addressing fear/confidence before functionality.
+                    </div>
+                </div>
+
+                <div class="insight-item">
+                    <div class="insight-number">3. Trust as Competitive Advantage</div>
+                    <div class="insight-text">Institutional credibility in a skeptical market</div>
+                    <div class="insight-description">
+                        73% want financial education but don't trust existing sources. Partnership with regulated banks + transparent revenue model + vetted content = defensible positioning.
+                    </div>
+                </div>
+
+                <div class="insight-item">
+                    <div class="insight-number">4. Perfect Timing = 3-5 Year Window</div>
+                    <div class="insight-text">Multiple trends converging now</div>
+                    <div class="insight-description">
+                        Post-COVID inflation awareness + Gen Z entering workforce + Finfluencer burnout + €68T wealth transfer + Open banking APIs = First-mover advantage in "trust + education + activation" space.
+                    </div>
+                </div>
+
+                <div class="insight-item">
+                    <div class="insight-number">5. Global Scalability via Universal Psychology</div>
+                    <div class="insight-text">Fear and confidence are human emotions</div>
+                    <div class="insight-description">
+                        90% of platform reusable across countries. Start Spain/Sweden/Canada (Year 1-2), expand to 10 countries by Year 5. SaaS economics + digital delivery = zero marginal cost.
+                    </div>
+                </div>
+            </div>
+
+            <div class="metrics-section" style="background: linear-gradient(135deg, #0A2540 0%, #1E4D7B 100%); color: white; border-color: #0A2540;">
+                <h2 class="metrics-title" style="color: white;">The Investment Ask</h2>
+                <div class="card-content" style="text-align: center; font-size: 1.1rem; max-width: 800px; margin: 0 auto;">
+                    <p style="margin-bottom: 1.5rem;"><strong>€1.5-2M Seed Round</strong></p>
+                    <p style="margin-bottom: 1rem;"><strong>Use of Funds:</strong> 50% Product/Tech | 30% Content | 20% Acquisition</p>
+                    <p style="margin-bottom: 1rem;"><strong>Milestones:</strong> 10K users, 1 major bank partnership, breakeven path by Month 18</p>
+                    <p style="margin-bottom: 1rem;"><strong>Exit:</strong> €50-200M acquisition (banks, robo-advisors) or IPO at €200M+ valuation</p>
+                    <p style="margin-top: 2rem; font-size: 1.3rem; color: var(--accent);"><strong>We're building the category leader in emotional financial onboarding</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageName + '-page').classList.add('active');
+            
+            // Update nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
